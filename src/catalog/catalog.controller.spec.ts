@@ -43,4 +43,19 @@ describe('CatalogController', () => {
     expect(result).toHaveLength(1);
     expect(mockCatalogService.findAll).toHaveBeenCalled();
   });
+
+  it('should return a catalog item by slug', () => {
+    const slug = 'camisa-palmeiras-puma-2026-home';
+
+    mockCatalogService.findOne.mockReturnValue({
+      slug,
+      team: 'Palmeiras',
+      season: '2026',
+    });
+
+    const result = controller.findOne(slug);
+
+    expect(result.team).toBe('Palmeiras');
+    expect(mockCatalogService.findOne).toHaveBeenCalledWith(slug);
+  });
 });

@@ -14,7 +14,7 @@ describe('CatalogService', () => {
   });
 
   it('should return all catalog items', () => {
-    const result = service.findAll();
+    const result = service.findAll({});
 
     expect(result).toHaveLength(2);
   });

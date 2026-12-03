@@ -1,6 +1,7 @@
 
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { CatalogItem } from './interfaces/catalog-item.interface';
+import { FindCatalogDto } from './dto/find-catalog.dto';
 
 @Injectable()
 export class CatalogService {
@@ -8,7 +9,7 @@ export class CatalogService {
     {
       slug: 'camisa-palmeiras-puma-2026-home',
       team: 'Palmeiras',
-      season: '2024',
+      season: '2026',
       brand: 'Puma',
       size: 'G',
       model: 'Home',
@@ -27,8 +28,13 @@ export class CatalogService {
     },
   ];
 
-  findAll(): CatalogItem[] {
-    return this.catalog;
+  findAll(filters: FindCatalogDto): CatalogItem[] {
+    return this.catalog.filter((item) => {
+      const matchesTeam = !filters.team || item.team.toLowerCase() === filters.team.toLowerCase();;
+      const matchesSeason = !filters.season || item.season === filters.season;
+
+      return matchesTeam && matchesSeason;
+    });
   }
 
   findOne(slug: string): CatalogItem {
