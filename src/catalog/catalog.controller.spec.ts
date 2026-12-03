@@ -38,7 +38,7 @@ describe('CatalogController', () => {
   });
 
   it('should return all catalog items', () => {
-    const result = controller.findAll();
+    const result = controller.findAll({});
 
     expect(result).toHaveLength(1);
     expect(mockCatalogService.findAll).toHaveBeenCalled();
